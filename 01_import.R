@@ -1,3 +1,4 @@
+# ===== Data import: load raw MEPS and CMS files into DuckDB =====
 library(DBI); library(duckdb); library(haven); library(dplyr)
 options(timeout = 900)
 
