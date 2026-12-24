@@ -1,0 +1,13 @@
+outcome,group,estimate,lo,hi
+"Mean Total Spending, 2024 ($)",Diabetes Without Heart Disease Or Stroke,18274.004,15469.547,21078.46
+"Mean Total Spending, 2024 ($)",Diabetes With Heart Disease And/Or Stroke,28706.731,22703.861,34709.601
+"Mean Out-Of-Pocket Spending, 2024 ($)",Diabetes Without Heart Disease Or Stroke,1441.17,1195.838,1686.502
+"Mean Out-Of-Pocket Spending, 2024 ($)",Diabetes With Heart Disease And/Or Stroke,2525.488,1194.996,3855.981
+"Mean Medicare Payment, 2024, Medicare-Covered ($)",Diabetes Without Heart Disease Or Stroke,13667.235,10324.875,17009.595
+"Mean Medicare Payment, 2024, Medicare-Covered ($)",Diabetes With Heart Disease And/Or Stroke,18773.772,14986.076,22561.468
+"Any Hospitalization, 2024 (Proportion)",Diabetes Without Heart Disease Or Stroke,0.122,0.09,0.155
+"Any Hospitalization, 2024 (Proportion)",Diabetes With Heart Disease And/Or Stroke,0.223,0.159,0.287
+"Mean Hospital Discharges, 2024",Diabetes Without Heart Disease Or Stroke,0.193,0.138,0.247
+"Mean Hospital Discharges, 2024",Diabetes With Heart Disease And/Or Stroke,0.399,0.244,0.554
+"Mean ER Visits, 2024",Diabetes Without Heart Disease Or Stroke,0.285,0.224,0.345
+"Mean ER Visits, 2024",Diabetes With Heart Disease And/Or Stroke,0.681,0.408,0.955
