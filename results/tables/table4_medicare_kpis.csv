@@ -1,0 +1,7 @@
+sort_order,group_label,eligible_beneficiaries,hospitalization_rate_pct,admissions_per_100,avg_length_of_stay_days,payment_per_beneficiary,median_payment_all,median_payment_hospitalized,payment_per_admission,total_inpatient_payments
+1,0 conditions,5791,20.3,24.9,5.6,2603,0,9000,10469,15075690
+1,1+ conditions,18124,29.7,42.7,5.9,4181,0,10000,9793,75781180
+2,Group 0: neither selected domain,5791,20.3,24.9,5.6,2603,0,9000,10469,15075690
+2,Group 1: one selected domain,16110,28.7,40.4,5.8,3965,0,9000,9807,63883430
+2,Group 2: both selected domains,2014,37.3,60.8,6.6,5908,0,11000,9720,11897750
+3,All eligible,23915,27.4,38.4,5.9,3799,0,9000,9899,90856870
