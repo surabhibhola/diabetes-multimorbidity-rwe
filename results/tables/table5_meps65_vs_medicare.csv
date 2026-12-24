@@ -1,0 +1,5 @@
+source,group,n_unweighted,hospitalization_rate_pct,hosp_rate_lo,hosp_rate_hi,admissions_per_100,avg_length_of_stay_days,payment_ratio_vs_group0
+"MEPS 2024, Adults 65+ With Medicare (Survey-Weighted)",Diabetes Without Heart Disease Or Stroke,328,15,9.8,20.2,23.8,6.3,1
+"MEPS 2024, Adults 65+ With Medicare (Survey-Weighted)",Diabetes With Heart Disease And/Or Stroke,181,23.9,16.7,31.1,40.4,7.1,1.35
+"DE-SynPUF 2009, Beneficiaries 65+ (Synthetic Claims)",Diabetes Without Heart Disease Or Stroke,5791,20.3,NA,NA,24.9,5.6,1
+"DE-SynPUF 2009, Beneficiaries 65+ (Synthetic Claims)",Diabetes With Heart Disease And/Or Stroke,18124,29.7,NA,NA,42.7,5.9,1.61
