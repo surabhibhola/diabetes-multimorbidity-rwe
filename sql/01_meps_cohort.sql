@@ -32,7 +32,19 @@ SELECT
   DUPERSID AS patient_id, VARSTR, VARPSU, LONGWT, in_cohort,
   AGEY1X AS age,
   CASE SEX WHEN 1 THEN 'Male' WHEN 2 THEN 'Female' END AS sex,
-  RACETHX AS race_eth, POVCATY1 AS income_cat, INSCOVY1 AS insurance_cat, REGIONY1 AS region,
+  RACETHX AS race_eth,
+  CASE RACETHX WHEN 1 THEN 'Hispanic'
+               WHEN 2 THEN 'Non-Hispanic White'
+               WHEN 3 THEN 'Non-Hispanic Black'
+               WHEN 4 THEN 'Non-Hispanic Asian, Other Or Multiple'
+               WHEN 5 THEN 'Non-Hispanic Asian, Other Or Multiple' END AS race_eth_grp,
+  POVCATY1 AS income_cat, INSCOVY1 AS insurance_cat,
+  REGIONY1 AS region,
+  CASE REGIONY1 WHEN 1 THEN 'Northeast' WHEN 2 THEN 'Midwest'
+                WHEN 3 THEN 'South' WHEN 4 THEN 'West' END AS region_lbl,
+  -- Cardiovascular risk factors at baseline (2023); negative MEPS codes = missing
+  CASE HIBPDXY1 WHEN 1 THEN 1 WHEN 2 THEN 0 END AS hypertension_flag,
+  CASE CHOLDXY1 WHEN 1 THEN 1 WHEN 2 THEN 0 END AS high_cholesterol_flag,
   CASE WHEN DIABDXY1_M18 = 1 THEN 1 ELSE 0 END AS diabetes_flag,
   cardiac_disease_flag, cerebrovascular_disease_flag,
   cardiac_disease_flag + cerebrovascular_disease_flag AS additional_condition_count,
@@ -65,3 +77,14 @@ SELECT multimorbidity_group, COUNT(*) AS n FROM meps_analytic WHERE in_cohort GR
 SELECT COUNT(*) AS bad_counts FROM meps_analytic WHERE cardiac_disease_flag > 1 OR additional_condition_count > 2;
 SELECT comparison_group, COUNT(*) AS n_65plus_medicare FROM meps_analytic
 WHERE in_cohort AND medicare_65plus = 1 GROUP BY 1 ORDER BY 1;
+
+-- 5. QC for new covariates: missing answers and how common each is, by group
+SELECT COUNT(*) FILTER (WHERE hypertension_flag IS NULL)     AS missing_hypertension,
+       COUNT(*) FILTER (WHERE high_cholesterol_flag IS NULL) AS missing_cholesterol,
+       COUNT(*) FILTER (WHERE race_eth_grp IS NULL)          AS missing_race,
+       COUNT(*) FILTER (WHERE region_lbl IS NULL)            AS missing_region
+FROM meps_analytic WHERE in_cohort;
+SELECT comparison_group,
+       ROUND(AVG(hypertension_flag) * 100, 1)     AS pct_hypertension,
+       ROUND(AVG(high_cholesterol_flag) * 100, 1) AS pct_high_cholesterol
+FROM meps_analytic WHERE in_cohort GROUP BY 1 ORDER BY 1;
