@@ -133,7 +133,7 @@ frc <- function(v) sprintf("%.2f (%.2f to %.2f)", v[1], v[2], v[3])
 g   <- function(d, m) unlist(d[d$measure == m, c("estimate", "lo", "hi")])
 n_an <- nrow(an); n_coh <- sum(coalesce(meps$in_cohort, FALSE)); n_65 <- sum(meps$sub65)
 
-# Table 3: adjusted 2024 expenditures and use
+# Table 2: adjusted 2024 expenditures and use
 t3 <- tibble(
   outcome = c(rep("Total Health Care Expenditures, $", 4), "Hospital Use",  "Hospital Use",
               "Emergency Department Use", paste0("Subgroup: Age 65 Years or Older With Medicare (n = ", n_65, ")")),
@@ -147,7 +147,7 @@ t3 <- tibble(
                frc(use["er", ]), fdc(g(tp65, "difference"))))
 t3_gt <- gt(t3, groupname_col = "outcome") |>
   cols_label(measure = md("**Measure**"), estimate = md("**Estimate (95% CI)**")) |>
-  tab_header(title = md("**Table 3. Adjusted 2024 Health Care Expenditures and Use Among US Adults With Diabetes, by Heart Disease or Stroke, MEPS**")) |>
+  tab_header(title = md("**Table 2. Adjusted 2024 Health Care Expenditures and Use Among US Adults With Diabetes, by Heart Disease or Stroke, MEPS**")) |>
   tab_source_note(paste0("Analytic sample: ", n_an, " of ", n_coh, " adults with diabetes; ", n_coh - n_an,
                          " were excluded for a missing hypertension or cholesterol answer. Estimates are survey-weighted to represent US adults with diabetes.")) |>
   tab_source_note("Expenditures were estimated with a one-part generalized linear model (log link, quasi-Poisson variance) fitted to all adults, including those with no expenditures. Adjusted means are recycled predictions averaged over the analytic sample. 95% CIs for expenditures use 500 survey bootstrap replicates, with the ratio CI calculated on the log scale; strata with a single primary sampling unit were collapsed with the nearest stratum for the bootstrap.") |>
@@ -156,7 +156,7 @@ t3_gt <- gt(t3, groupname_col = "outcome") |>
   tab_source_note("Reference group: adults with diabetes without heart disease or stroke. Heart disease includes coronary heart disease, angina and heart attack. All conditions are self-reported.") |>
   tab_source_note("Abbreviations: CI, confidence interval; MEPS, Medical Expenditure Panel Survey.") |>
   tab_source_note("Source: Agency for Healthcare Research and Quality, MEPS Panel 28 Longitudinal File, 2023 to 2024.")
-gtsave(t3_gt, "results/tables/table_adjusted_outcomes_meps.html")
+gtsave(t3_gt, "results/tables/table2_adjusted_outcomes_meps.html")
 print(t3_gt)
 
 # Table S1: sensitivity analyses for the spending difference

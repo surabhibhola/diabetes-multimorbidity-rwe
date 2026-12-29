@@ -90,7 +90,7 @@ t1_gt <- as_gt(t1) |>
   gt::tab_source_note("Abbreviations: FPL, federal poverty line; MEPS, Medical Expenditure Panel Survey; Q1 and Q3, first and third quartiles; SD, standard deviation; SMD, standardized mean difference.") |>
   gt::tab_source_note("Source: Agency for Healthcare Research and Quality, MEPS Panel 28 Longitudinal File, 2023 to 2024.")
 dir.create("results/tables", recursive = TRUE, showWarnings = FALSE)
-gt::gtsave(t1_gt, "results/tables/table2_baseline_meps.html")
+gt::gtsave(t1_gt, "results/tables/table1_baseline_meps.html")
 print(t1_gt)
 
 # Outcomes by group with 95% CIs

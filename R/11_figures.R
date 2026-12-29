@@ -142,7 +142,7 @@ f3 <- ggplot(fp, aes(estimate, row)) +
                         "; age 65+ with Medicare, n = 507). Expenditure ratios are from a one-part generalized linear model (log link,\n",
                         "quasi-Poisson variance) with recycled predictions and 95% CIs from 500 survey bootstrap replicates. ",
                         "Use outcomes are from logistic (hospitalization)\nand quasi-Poisson (counts) models. Uninsured is combined ",
-                        "with public only in the use models and the age 65+ subgroup.\nAdjusted dollar differences are reported in Table 3.\n",
+                        "with public only in the use models and the age 65+ subgroup.\nAdjusted dollar differences are reported in Table 2.\n",
                         "Abbreviations: CI, confidence interval; MEPS, Medical Expenditure Panel Survey.\n",
                         "Source: Agency for Healthcare Research and Quality, MEPS Panel 28 Longitudinal File, 2023 to 2024.")) +
   fig_theme +
