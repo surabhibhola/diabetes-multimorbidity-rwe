@@ -108,7 +108,7 @@ table3 <- bind_rows(
   est("any_hospitalization",      "Any Hospitalization, 2024 (Proportion)"),
   est("hospital_discharge_count", "Mean Hospital Discharges, 2024"),
   est("er_visits",                "Mean ER Visits, 2024"))
-write_csv(table3, "results/tables/table3_outcomes_meps.csv")
+write_csv(table3, "results/tables/outcomes_unadjusted_meps.csv")
 # Print outcomes without scientific notation
 print(as.data.frame(table3))
 

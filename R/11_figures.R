@@ -54,7 +54,7 @@ flow_diagram <- function(att, box_labels, excl_reasons, groups, bottom = NULL, f
 }
 
 # Figure 1 inputs: MEPS attrition plus group sizes for the cohort and the analytic sample
-att_meps <- read_csv("results/tables/table1_attrition_meps.csv", show_col_types = FALSE)
+att_meps <- read_csv("results/tables/attrition_meps.csv", show_col_types = FALSE)
 con  <- dbConnect(duckdb(), "data/processed/rwe.duckdb", read_only = TRUE)
 meps <- dbGetQuery(con, "SELECT comparison_group, in_cohort, hypertension_flag, high_cholesterol_flag FROM meps_analytic")
 dbDisconnect(con, shutdown = TRUE)
@@ -88,7 +88,7 @@ f1 <- flow_diagram(att_meps, boxes_meps, reasons_meps, meps_n$cohort, bottom_mep
 ggsave("results/figures/fig1_flow_meps.png", f1, width = 9, height = 8, dpi = 300, bg = "white")
 
 # Figure 2: unadjusted mean 2024 expenditures by group, survey-weighted with 95% CIs
-t3 <- read_csv("results/tables/table3_outcomes_meps.csv", show_col_types = FALSE) |>
+t3 <- read_csv("results/tables/outcomes_unadjusted_meps.csv", show_col_types = FALSE) |>
   filter(outcome == "Mean Total Spending, 2024 ($)") |>
   mutate(group = if_else(grepl("Without", group), grp0, grp1),
          group = factor(group, levels = c(grp0, grp1)))
@@ -154,8 +154,8 @@ f3 <- ggplot(fp, aes(estimate, row)) +
 ggsave("results/figures/fig3_forest_adjusted_meps.png", f3, width = 10, height = 5.5, dpi = 300, bg = "white")
 
 # Figure 4: synthetic Medicare cohort selection (Part 2, programming demonstration)
-att_mcr <- read_csv("results/tables/table1_attrition_medicare.csv", show_col_types = FALSE)
-kpi     <- read_csv("results/tables/table4_medicare_kpis.csv", show_col_types = FALSE)
+att_mcr <- read_csv("results/tables/attrition_medicare.csv", show_col_types = FALSE)
+kpi     <- read_csv("results/tables/kpis_medicare_synthetic.csv", show_col_types = FALSE)
 mcr_n   <- kpi |> filter(sort_order == 1) |>
   arrange(match(group_label, c("0 conditions", "1+ conditions"))) |> pull(eligible_beneficiaries)
 stopifnot(sum(mcr_n) == min(att_mcr$n))
