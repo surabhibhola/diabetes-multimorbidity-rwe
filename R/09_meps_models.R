@@ -6,7 +6,7 @@ set.seed(20261227)   # fixed seed so the bootstrap CIs are reproducible
 
 # Load and label MEPS (same labels as 08_meps_descriptives.R)
 grp_levels <- c("0 conditions", "1+ conditions")
-grp_labels <- c("Diabetes Without Heart Disease Or Stroke", "Diabetes With Heart Disease And/Or Stroke")
+grp_labels <- c("Diabetes Without Heart Disease or Stroke", "Diabetes With Heart Disease or Stroke")
 con  <- dbConnect(duckdb(), "data/processed/rwe.duckdb", read_only = TRUE)
 meps <- dbGetQuery(con, "SELECT * FROM meps_analytic")
 dbDisconnect(con, shutdown = TRUE)

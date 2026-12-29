@@ -15,8 +15,8 @@ meps <- meps |>
   mutate(
     # Group labels used in outcome tables and figures
     group     = factor(comparison_group, levels = c("0 conditions", "1+ conditions"),
-                       labels = c("Diabetes Without Heart Disease Or Stroke",
-                                  "Diabetes With Heart Disease And/Or Stroke")),
+                       labels = c("Diabetes Without Heart Disease or Stroke",
+                                  "Diabetes With Heart Disease or Stroke")),
     # Group labels in journal style for Table 1
     group_t1  = factor(comparison_group, levels = c("0 conditions", "1+ conditions"),
                        labels = c("Diabetes Without Heart Disease or Stroke",
