@@ -188,17 +188,24 @@ print(ts1_gt)
 resid_df <- data.frame(predicted = fitted(m_lin), residual = resid(m_lin))
 p_resid <- ggplot(resid_df, aes(x = predicted, y = residual)) +
   geom_hline(yintercept = 0, linetype = "dashed", colour = "grey40") +
-  geom_point(alpha = 0.4, colour = "#2C6E91") +
+  geom_vline(xintercept = 0, linetype = "dotted", colour = "grey60") +
+  geom_point(alpha = 0.4, colour = "#0072B2") +
   scale_x_continuous(labels = label_dollar()) +
   scale_y_continuous(labels = label_dollar()) +
-  labs(title = "Figure S1. Residuals From the Linear Model of 2024 Total Health Care Expenditures",
-       x = "Predicted 2024 Total Health Care Expenditures",
-       y = "Residual (Actual Minus Predicted)",
-       caption = paste0("Each point is one adult with diabetes in the analytic sample (n = ", n_an, "). Points far above zero spent much more than predicted.\n",
-                        "Some predicted values fall below $0, and the residuals are strongly right-skewed; for these reasons the linear model is a sensitivity analysis only.\n",
+  labs(title = "Figure S1. Residuals From the Linear Regression Model of 2024 Total Health Care Expenditures",
+       x = "Predicted Expenditures per Person, 2024",
+       y = "Residual, Actual Minus Predicted",
+       caption = paste0("Each point is one adult with diabetes in the analytic sample (n = ", n_an, "). Points far above zero spent much more ",
+                        "than the model predicted.\nPredicted values left of the dotted line are below $0, and the residuals are strongly ",
+                        "right-skewed; for these reasons the linear model is a\nsensitivity analysis only (Table S1). The primary analysis uses a ",
+                        "one-part generalized linear model with a log link.\n",
+                        "Abbreviations: MEPS, Medical Expenditure Panel Survey.\n",
                         "Source: Agency for Healthcare Research and Quality, MEPS Panel 28 Longitudinal File, 2023 to 2024.")) +
   theme_minimal(base_size = 12) +
-  theme(plot.title = element_text(face = "bold"), plot.caption = element_text(hjust = 0))
+  theme(plot.title.position = "plot", plot.caption.position = "plot",
+        plot.title = element_text(size = 12, face = "bold"),
+        plot.caption = element_text(hjust = 0, size = 8.5, lineheight = 1.1),
+        axis.title = element_text(size = 10.5), panel.grid.minor = element_blank())
 dir.create("results/figures", recursive = TRUE, showWarnings = FALSE)
-ggsave("results/figures/residuals_cost_model.png", p_resid, width = 9, height = 6, dpi = 300)
+ggsave("results/figures/figS1_residuals_linear_model.png", p_resid, width = 10, height = 6, dpi = 300, bg = "white")
 print(p_resid)
