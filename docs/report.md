@@ -34,6 +34,8 @@ Cohort study using existing longitudinal panel data from the MEPS Panel 28 Longi
 
 Respondents were included if they were aged 18 or older at the end of 2023, reported a diabetes diagnosis in 2023, and responded in all 5 interview rounds (Figure 1). Of 8,872 Panel 28 respondents, 995 met all criteria. No respondents were excluded for invalid condition answers, missing expenditures or nonpositive weights.
 
+![Figure 1. MEPS cohort flow](../results/figures/fig1_flow_meps.png)
+
 Three respondents (all in the group without heart disease or stroke) were missing hypertension (n = 1) or high cholesterol (n = 2) and were excluded from adjusted models (complete-case analysis, n = 992). Unadjusted estimates use the full cohort (n = 995).
 
 ### 2.3 Exposure
@@ -69,13 +71,21 @@ Analyses used DuckDB SQL for cohort building and R 4.4.1 (survey package) for es
 
 The cohort included 723 adults with diabetes without heart disease or stroke and 272 with it, representing about 22.6 million and 7.3 million US adults. Those with heart disease or stroke were older (mean age 68 vs 59 years), more often male (59% vs 49%), more often had public insurance only (61% vs 41%) and more often had hypertension (89% vs 69%) and high cholesterol (85% vs 66%) (Table 1). Their 2023 expenditures were already higher ($32,064 vs $13,639). All covariates had absolute SMDs above 0.1. Only 4 adults with heart disease or stroke were uninsured, so estimates for that cell are unreliable.
 
+![Table 1. Baseline characteristics](../results/tables/table1_baseline_meps.png)
+
 ### 3.2 Unadjusted Outcomes
 
 Unadjusted mean 2024 expenditures were $28,707 (95% CI $22,704 to $34,710) for adults with heart disease or stroke and $18,274 ($15,470 to $21,078) for those without (Figure 2). Medians were $17,254 and $8,025, reflecting a strongly skewed distribution (maximum $847,517). Any hospitalization was 22.3% vs 12.2%, mean hospital discharges 0.40 vs 0.19 and mean emergency room visits 0.68 vs 0.29 (all survey-weighted and unadjusted).
 
+![Figure 2. Unadjusted 2024 expenditures](../results/figures/fig2_meps_spending.png)
+
 ### 3.3 Adjusted Expenditures
 
 After adjustment, mean 2024 expenditures were $25,850 ($19,333 to $32,366) with heart disease or stroke and $18,997 ($15,947 to $22,048) without. The adjusted difference was $6,853 (−$1,189 to $14,894) and the ratio of means 1.36 (0.97 to 1.92) (Table 2, Figure 3). Adjustment reduced the difference from $10,433 unadjusted.
+
+![Table 2. Adjusted 2024 expenditures and use](../results/tables/table2_adjusted_outcomes_meps.png)
+
+![Figure 3. Adjusted estimates](../results/figures/fig3_forest_adjusted_meps.png)
 
 ### 3.4 Adjusted Use
 
@@ -85,6 +95,10 @@ Adults with heart disease or stroke had higher adjusted rates of emergency room 
 
 All expenditure models pointed the same way (Table S1). The linear model gave $7,521 (−$882 to $15,925). Excluding the top 1% of spenders gave $6,987 ($1,943 to $12,031), suggesting that the wide primary CI is driven by a small number of very high spenders. The Gamma model among adults with any expenditures gave a ratio of 1.38 (1.01 to 1.89). Linear model residuals were strongly right-skewed and some predictions were below $0 (Figure S1), which is why the linear model is a sensitivity analysis only. Adults with both heart disease and stroke (n = 55) had the largest difference ($19,390, −$9,671 to $48,452), but the estimate is very imprecise.
 
+![Table S1. Sensitivity analyses](../results/tables/table_s1_sensitivity_meps.png)
+
+![Figure S1. Linear model residuals](../results/figures/figS1_residuals_linear_model.png)
+
 Among adults aged 65 or older with Medicare (n = 507), the adjusted difference was $9,465 (−$699 to $19,630) and the ratio 1.48 (1.01 to 2.17). The dollar CI just includes zero while the ratio CI just excludes 1; both are borderline and are measured on different scales.
 
 ## 4. Part 2: Claims Programming Demonstration (Synthetic Data)
@@ -92,6 +106,10 @@ Among adults aged 65 or older with Medicare (n = 507), the adjusted difference w
 To show claims-based methods, the same design was applied to the CMS 2008 to 2010 Data Entrepreneurs' Synthetic Public Use File (DE-SynPUF), Sample 1. These data are synthetic: they keep the structure of Medicare claims but not real relationships between variables. **No result in this section is a finding, and none is compared with MEPS.**
 
 The pipeline selected beneficiaries aged 65 or older with diabetes and continuous Parts A and B fee-for-service enrollment without HMO months in 2008 and 2009 (n = 23,915; Figure 4). Baseline conditions came from 2008 Chronic Conditions Data Warehouse flags. Inpatient claims were typed, multi-segment claims were collapsed to one stay (68 second segments), overlapping stays were logged, and 2009 admissions and payments were counted with all eligible beneficiaries in the denominator (Figure 5). A diagnosis-code demonstration showed that only 46% of beneficiaries flagged with diabetes and hospitalized in 2008 had a diabetes code on an inpatient claim, illustrating why chronic conditions are not identified from inpatient claims alone.
+
+![Figure 4. Synthetic claims cohort flow](../results/figures/fig4_flow_claims_synthetic.png)
+
+![Figure 5. Synthetic claims demonstration](../results/figures/fig5_claims_synthetic_demo.png)
 
 The full pipeline was independently reprogrammed in SAS from the raw files. PROC COMPARE showed all 9 validation metrics identical (eligible beneficiaries, cohort and group sizes, unique claims, admissions, total and mean payments).
 

@@ -8,6 +8,10 @@ Surabhi Bhola, BDS, MPH
 
 Among US adults with diabetes, those who also had heart disease or stroke in 2023 had higher health care expenditures and use in 2024. The adjusted difference in mean 2024 expenditures was $6,853 (95% CI −$1,189 to $14,894; ratio 1.36, 0.97 to 1.92), consistent in direction across sensitivity models but imprecise. Emergency room visits were about twice as frequent (rate ratio 2.03, 1.31 to 3.17).
 
+![Table 2. Adjusted 2024 expenditures and use](results/tables/table2_adjusted_outcomes_meps.png)
+
+![Figure 3. Adjusted estimates](results/figures/fig3_forest_adjusted_meps.png)
+
 The full write-up is in [docs/report.md](docs/report.md).
 
 ## What the Project Covers
@@ -37,7 +41,7 @@ DE-SynPUF files are synthetic. They keep the structure of Medicare claims but no
 | sql/ | Numbered SQL scripts for cohort building and claims processing |
 | sas/ | SAS validation program, log and output |
 | docs/ | Report, statistical analysis plan, ICD-10-CM code list and source file checksums |
-| results/tables/ | Tables (HTML) and intermediate results (CSV) |
+| results/tables/ | Tables (HTML, with PNG copies for viewing on GitHub) and intermediate results (CSV) |
 | results/figures/ | Figures (PNG) |
 
 ## How to Rerun
@@ -45,6 +49,7 @@ DE-SynPUF files are synthetic. They keep the structure of Medicare claims but no
 1. In R, from the project folder, run `renv::restore()` to install the package versions used.
 2. Run `source("R/run_all.R")`. R/01_import.R downloads the public MEPS and DE-SynPUF files into data/raw, records their checksums in docs/source_checksums.csv, and every later step runs in order.
 3. The SAS validation (sas/validate_medicare.sas) runs separately in SAS. It reads the DE-SynPUF CSV files directly.
+4. R/12_table_images.R saves the PNG copies of the tables and needs Google Chrome installed.
 
 Raw data are not stored in this repository because of their size; R/01_import.R downloads them from AHRQ and CMS.
 

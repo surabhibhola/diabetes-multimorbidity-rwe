@@ -14,7 +14,8 @@ steps <- c(
   "R/08_meps_descriptives.R", # Table 1 and unadjusted outcomes
   "R/09_meps_models.R",       # adjusted models, Table 2, Table S1, Figure S1
   "R/10_sql_metrics.R",       # SQL metrics for SAS validation
-  "R/11_figures.R"            # Figures 1 to 5
+  "R/11_figures.R",           # Figures 1 to 5
+  "R/12_table_images.R"       # PNG copies of Tables 1, 2 and S1 for GitHub
 )
 
 stopifnot(all(file.exists(steps)))

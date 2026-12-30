@@ -127,7 +127,8 @@ write_csv(bind_rows(
   "results/tables/model_results_meps.csv")
 
 # Number formats for the tables
-fd  <- function(x) format(round(x), big.mark = ",", trim = TRUE)
+# Negative numbers use a true minus sign, as in journal tables
+fd  <- function(x) sub("^-", "\u2212", format(round(x), big.mark = ",", trim = TRUE))
 fdc <- function(v) paste0(fd(v[1]), " (", fd(v[2]), " to ", fd(v[3]), ")")
 frc <- function(v) sprintf("%.2f (%.2f to %.2f)", v[1], v[2], v[3])
 g   <- function(d, m) unlist(d[d$measure == m, c("estimate", "lo", "hi")])
@@ -147,6 +148,7 @@ t3 <- tibble(
                frc(use["er", ]), fdc(g(tp65, "difference"))))
 t3_gt <- gt(t3, groupname_col = "outcome") |>
   cols_label(measure = md("**Measure**"), estimate = md("**Estimate (95% CI)**")) |>
+  tab_style(cell_text(indent = px(16)), cells_body(columns = measure)) |>
   tab_header(title = md("**Table 2. Adjusted 2024 Health Care Expenditures and Use Among US Adults With Diabetes, by Heart Disease or Stroke, MEPS**")) |>
   tab_source_note(paste0("Analytic sample: ", n_an, " of ", n_coh, " adults with diabetes; ", n_coh - n_an,
                          " were excluded for a missing hypertension or cholesterol answer. Estimates are survey-weighted to represent US adults with diabetes.")) |>
