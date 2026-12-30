@@ -12,7 +12,7 @@ Surabhi Bhola, BDS, MPH
 
 **Methods.** Cohort study of 995 adults with diabetes in a longitudinal panel survey, representing an estimated 29.9 million US civilian noninstitutionalized adults. The primary outcome, 2024 total health care expenditures, was modeled with a one-part generalized linear model (log link, quasi-Poisson variance) using recycled predictions, with 95% confidence intervals (CIs) from 500 survey bootstrap replicates.
 
-**Main result.** Adults with diabetes and heart disease or stroke had an adjusted mean of $25,850 in 2024 expenditures, compared with $18,997 for those without, a difference of $6,853 (95% CI −$1,189 to $14,894) and a ratio of 1.36 (0.97 to 1.92). They had about twice the rate of emergency room visits (rate ratio 2.03, 1.31 to 3.17).
+**Main result.** Adults with diabetes and heart disease or stroke had an adjusted mean of $25,850 in 2024 expenditures, compared with $18,997 for those without, a difference of $6,853 (95% CI −$1,189 to $14,894) and a ratio of 1.36 (0.97 to 1.92). They had about twice the rate of emergency department visits (rate ratio 2.03, 1.31 to 3.17).
 
 **Interpretation.** The direction and size of the expenditure difference were consistent across the primary and sensitivity models (adjusted differences $6,853 to $7,521; ratios 1.36 to 1.38), but the estimate is imprecise: the 95% CI for the primary analysis includes no difference.
 
@@ -45,7 +45,7 @@ Adults with diabetes were classified as having heart disease or stroke if, in 20
 ### 2.4 Outcomes
 
 - **Primary:** total health care expenditures in 2024, from all sources of payment.
-- **Secondary:** any hospitalization, number of hospital discharges and number of emergency room visits in 2024. Out-of-pocket expenditures are reported descriptively only.
+- **Secondary:** any hospitalization, number of hospital discharges and number of emergency department visits in 2024. Out-of-pocket expenditures are reported descriptively only.
 
 ### 2.5 Covariates
 
@@ -75,7 +75,7 @@ The cohort included 723 adults with diabetes without heart disease or stroke and
 
 ### 3.2 Unadjusted Outcomes
 
-Unadjusted mean 2024 expenditures were $28,707 (95% CI $22,704 to $34,710) for adults with heart disease or stroke and $18,274 ($15,470 to $21,078) for those without (Figure 2). Medians were $17,254 and $8,025, reflecting a strongly skewed distribution (maximum $847,517). Any hospitalization was 22.3% vs 12.2%, mean hospital discharges 0.40 vs 0.19 and mean emergency room visits 0.68 vs 0.29 (all survey-weighted and unadjusted).
+Unadjusted mean 2024 expenditures were $28,707 (95% CI $22,704 to $34,710) for adults with heart disease or stroke and $18,274 ($15,470 to $21,078) for those without (Figure 2). Medians were $17,254 and $8,025, reflecting a strongly skewed distribution (maximum $847,517). Any hospitalization was 22.3% vs 12.2%, mean hospital discharges 0.40 vs 0.19 and mean emergency department visits 0.68 vs 0.29 (all survey-weighted and unadjusted).
 
 ![Figure 2. Unadjusted 2024 expenditures](../results/figures/fig2_meps_spending.png)
 
@@ -89,7 +89,7 @@ After adjustment, mean 2024 expenditures were $25,850 ($19,333 to $32,366) with 
 
 ### 3.4 Adjusted Use
 
-Adults with heart disease or stroke had higher adjusted rates of emergency room visits (rate ratio 2.03, 1.31 to 3.17) and hospital discharges (1.69, 1.01 to 2.83). The odds of any hospitalization were also higher, but the 95% CI included 1 (odds ratio 1.61, 0.95 to 2.75).
+Adults with heart disease or stroke had higher adjusted rates of emergency department visits (rate ratio 2.03, 1.31 to 3.17) and hospital discharges (1.69, 1.01 to 2.83). The odds of any hospitalization were also higher, but the 95% CI included 1 (odds ratio 1.61, 0.95 to 2.75).
 
 ### 3.5 Sensitivity and Subgroup Analyses
 
@@ -139,7 +139,7 @@ Survey data suit questions about national burden across payers and populations; 
 
 ## 7. Conclusion
 
-Among US adults with diabetes, heart disease or stroke was associated with about $6,900 higher annual health care expenditures, consistent across models but imprecise, and with about twice the rate of emergency room visits.
+Among US adults with diabetes, heart disease or stroke was associated with about $6,900 higher annual health care expenditures, consistent across models but imprecise, and with about twice the rate of emergency department visits.
 
 ## Reproducibility
 

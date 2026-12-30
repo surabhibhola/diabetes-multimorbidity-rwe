@@ -6,7 +6,7 @@ Surabhi Bhola, BDS, MPH
 
 ## Summary
 
-Among US adults with diabetes, those who also had heart disease or stroke in 2023 had higher health care expenditures and use in 2024. The adjusted difference in mean 2024 expenditures was $6,853 (95% CI −$1,189 to $14,894; ratio 1.36, 0.97 to 1.92), consistent in direction across sensitivity models but imprecise. Emergency room visits were about twice as frequent (rate ratio 2.03, 1.31 to 3.17).
+Among US adults with diabetes, those who also had heart disease or stroke in 2023 had higher health care expenditures and use in 2024. The adjusted difference in mean 2024 expenditures was $6,853 (95% CI −$1,189 to $14,894; ratio 1.36, 0.97 to 1.92), consistent in direction across sensitivity models but imprecise. Emergency department visits were about twice as frequent (rate ratio 2.03, 1.31 to 3.17).
 
 ![Table 2. Adjusted 2024 expenditures and use](results/tables/table2_adjusted_outcomes_meps.png)
 
